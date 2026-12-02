@@ -97,7 +97,8 @@ add_action( 'init', function() {
 	$home_path = trim( (string) wp_parse_url( home_url(), PHP_URL_PATH ), '/' );
 	$base      = $home_path ? '/' . $home_path . '/' : '/';
 	$file      = ABSPATH . '.htaccess';
-	if ( ! file_exists( $file ) || false === strpos( (string) @file_get_contents( $file ), 'RewriteBase ' . $base ) ) {
+	// Solo se crea si no existe: nunca se sobrescribe un .htaccess con reglas ajenas (caché, seguridad)
+	if ( ! file_exists( $file ) ) {
 		$rules = "# BEGIN WordPress\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteBase " . $base . "\nRewriteRule ^index\\.php$ - [L]\nRewriteCond %{REQUEST_FILENAME} !-f\nRewriteCond %{REQUEST_FILENAME} !-d\nRewriteRule . " . $base . "index.php [L]\n</IfModule>\n# END WordPress\n";
 		@file_put_contents( $file, $rules );
 	}
@@ -403,8 +404,11 @@ function cafe_alegra_child_render_propuesta() {
 				}
 				$prep_val = $prod->get_attribute( 'preparacion' ) ?: ( $prod->get_attribute( 'pa_preparacion' ) ?: $default_prep );
 
+				// Precio por defecto solo para especialidad/autor; Tradición queda "por definir" (0) según el cliente
 				$default_price = 13000;
-				if ( false !== strpos( $lower_name, 'guatemala' ) ) {
+				if ( 'tradicion' === $cat ) {
+					$default_price = 0;
+				} elseif ( false !== strpos( $lower_name, 'guatemala' ) ) {
 					$default_price = 13500;
 				} elseif ( false !== strpos( $lower_name, 'bolivia' ) ) {
 					$default_price = 12000;
@@ -464,7 +468,9 @@ function cafe_alegra_child_render_propuesta() {
 		. '<a href="' . $exit_url . '" style="color:#f7f1e8;text-decoration:underline;font-weight:400;" target="_blank">Sitio oficial en vivo →</a>'
 		. '</div>';
 
-	$html = str_replace( '</body>', $badge . "\n</body>", $html );
+	if ( current_user_can( 'manage_options' ) ) {
+		$html = str_replace( '</body>', $badge . "\n</body>", $html );
+	}
 
 	echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	exit;

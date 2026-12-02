@@ -621,7 +621,7 @@ body {
 #casa-de-cafes {
   padding: clamp(2.2rem, 3.8vw, 3.2rem) 0 !important;
   background-color: #ede2d3;
-  background-image: linear-gradient(rgba(247, 241, 232, 0.94), rgba(237, 226, 211, 0.95)), url('../../../assets/img/bg-textura-taller.jpg');
+  background-image: linear-gradient(rgba(247, 241, 232, 0.94), rgba(237, 226, 211, 0.95)), url('../img/bg-textura-taller.jpg');
   background-size: cover;
   background-position: center;
   position: relative;

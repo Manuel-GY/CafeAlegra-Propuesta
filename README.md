@@ -2,7 +2,7 @@
 
 Propuesta estratégica y técnica de rediseño para la tostaduría artesanal **Café Alegra** (Rancagua, Chile), desarrollada por **Manuel** a partir de los requerimientos y acuerdos del documento directriz (*"Plano definitivo de la página web para analizar el jueves con Manuel"*).
 
-El proyecto incluye la **maqueta interactiva completa (HTML5 / CSS3 / Vanilla JS)** y el **tema hijo oficial para WordPress y WooCommerce** (`cafe-alegra-child`), estructurado para **Hello Elementor**.
+El proyecto incluye la **maqueta interactiva completa (HTML5 / CSS3 / Vanilla JS)** y el **tema hijo oficial para WordPress y WooCommerce** (`cafe-alegra-child`), estructurado sobre **GeneratePress**.
 
 ---
 
@@ -68,14 +68,14 @@ Integrados en las hojas de estilo web ([`assets/css/styles.css`](assets/css/styl
 
 ## 5. Auditoría y Optimización SEO On-Page (Chile)
 
-Implementada en los 38 archivos HTML del sitio:
+Implementada en los 44 archivos HTML del sitio:
 - **Títulos y Meta Descripciones:** Redactados para captar intención de búsqueda transaccional en Google Chile (*"Café de especialidad en grano y molido Chile | Despacho Blue Express"*).
 - **Open Graph y Twitter Cards:** Configurados con `og:locale: es_CL`, `og:site_name`, y tarjetas de imagen grande.
 - **Datos Estructurados (Schema.org JSON-LD):**
   - `Store` / `Organization` en el Inicio con ubicación en Rancagua, horario y WhatsApp.
   - `CollectionPage` e `ItemList` en Tienda y Café de Especialidad.
   - `Product` con ofertas en CLP, disponibilidad e IVA incluido en las fichas de producto.
-  - `Article` en las 5 notas educativas del blog barista.
+  - `Article` en las 6 notas educativas del blog barista.
 
 ---
 
@@ -172,7 +172,7 @@ CafeAlegra-Propuesta/
 ├── contacto.html                        # Formulario de atención y WhatsApp directo
 ├── nosotros.html                        # Historia y valores de la tostaduría
 ├── blog.html                            # Índice de cultura y ritual cafetero
-├── articulo-*.html                      # 5 artículos educativos barista
+├── articulo-*.html                      # 6 artículos educativos barista
 ├── assets/
 │   ├── css/styles.css                   # Sistema de diseño, tokens de color y layout
 │   ├── js/products.js                   # Base de datos local de productos y relatos
