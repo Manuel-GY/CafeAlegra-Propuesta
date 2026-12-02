@@ -79,15 +79,46 @@ Implementada en los 38 archivos HTML del sitio:
 
 ---
 
-## 6. Estado de Integración con WordPress / WooCommerce
+## 6. Estado de Integración y Conexión con WordPress / WooCommerce
 
+### Entornos activos
+- **WordPress Staging (Tema Hijo en vivo):** `https://cafealegra.cl/myfreshinstall02/`
+- **Panel WP-Admin Staging:** `https://cafealegra.cl/myfreshinstall02/wp-admin/`
+- **Demo estática (GitHub Pages, rama `main`):** `https://manuel-gy.github.io/CafeAlegra-Propuesta/`
+- **Tema hijo:** `cafe-alegra-child` (tema padre: `generatepress`), ubicado en [`wp-content/themes/cafe-alegra-child`](wp-content/themes/cafe-alegra-child) y empaquetado en [`cafe-alegra-child.zip`](cafe-alegra-child.zip).
+
+### Despliegue automático hacia WordPress Staging (`deploy-wp.ps1`)
+Para evitar exponer credenciales en GitHub o GitHub Pages, el acceso a WP-Admin se guarda **solo en el archivo local `.env.wp.local`** (ignorado por `.gitignore`) con el siguiente formato:
+
+```env
+WP_URL=https://cafealegra.cl/myfreshinstall02
+WP_USER=<usuario_o_correo_wp_admin>
+WP_PASS=<contrasena_wp_admin>
+```
+
+Con `.env.wp.local` presente, basta ejecutar desde la raíz del repositorio:
+
+```powershell
+pwsh -NoProfile -File .\deploy-wp.ps1
+```
+
+El script [`deploy-wp.ps1`](deploy-wp.ps1) realiza automáticamente:
+1. Sincroniza los archivos `*.html` y `assets/` de la raíz hacia `wp-content/themes/cafe-alegra-child/`.
+2. Incrementa la versión en `wp-content/themes/cafe-alegra-child/style.css` (para invalidar caché en WordPress).
+3. Regenera [`cafe-alegra-child.zip`](cafe-alegra-child.zip) con rutas `/` compatibles con Linux/WordPress.
+4. Inicia sesión en `wp-admin`, sube el `.zip`, confirma el reemplazo del tema hijo y verifica en vivo la versión publicada.
+
+> **Opciones útiles:** `.\deploy-wp.ps1 -ZipOnly` (solo sincroniza y genera el `.zip` sin subir) o `.\deploy-wp.ps1 -SkipBump` (sube sin incrementar la versión).
+
+### Contenido del tema hijo
 El tema hijo [`wp-content/themes/cafe-alegra-child`](wp-content/themes/cafe-alegra-child) incluye:
-- **`brand.css`:** Variables CSS y estilos compatibles con Hello Elementor y el catálogo de WooCommerce.
+- **`brand.css` y `styles.css`:** Variables CSS y estilos de la propuesta compatibles con el catálogo de WooCommerce.
 - **`functions.php`:**
-  - Soporte para WooCommerce y temas hijos.
-  - Hook `woocommerce_single_product_summary` para renderizar automáticamente la historia y notas desde campos personalizados (ACF).
-  - Shortcodes listos para Elementor: `[cafe_alegra_subcat_nav]`, `[cafe_alegra_quality_pillars]`, `[cafe_alegra_praline_palette]`.
-  - Hook nativo de consentimiento de cookies `cafe_alegra_render_cookie_consent_banner` (con detección automática de plugins como Complianz o CookieYes).
+  - Soporte para WooCommerce y temas hijos (`generatepress`).
+  - Enrutador 1:1 de las plantillas HTML en `pages/` e inyección dinámica de productos, precios y stock desde WooCommerce (`window.WC_PRODUCTS` / `window.WC_SOLDOUT`).
+  - Cache-busting dinámico con `filemtime` y cabeceras `no-cache` para staging (LiteSpeed).
+  - Hook `woocommerce_single_product_summary` para renderizar historia desde ACF y aviso de productos agotados con botón de WhatsApp.
+  - Shortcodes listos para Elementor: `[cafe_alegra_subcat_nav]`, `[cafe_alegra_quality_pillars]`, `[cafe_alegra_praline_palette]`, `[cafe_alegra_casa_cafes]`.
 - **`GUIA-ELEMENTOR-ESPECIALIDAD.md`:** Manual paso a paso para maquetar contenedores en Elementor Pro.
 
 ---
@@ -97,7 +128,8 @@ El tema hijo [`wp-content/themes/cafe-alegra-child`](wp-content/themes/cafe-aleg
 Puntos clave que Manuel debe coordinar y definir con Café Alegra antes del lanzamiento en producción:
 
 ### 1. Acceso al Entorno de Staging
-- [ ] Solicitar a Café Alegra las credenciales de WP-Admin y acceso SFTP/cPanel del servidor de pruebas para activar el tema hijo sin tocar la tienda activa.
+- [x] Entorno de pruebas activo en `https://cafealegra.cl/myfreshinstall02/` con tema hijo `cafe-alegra-child` instalado y despliegue automatizado vía [`deploy-wp.ps1`](deploy-wp.ps1).
+- [ ] Confirmar ventana de pase a producción en `https://cafealegra.cl/` (sin afectar la tienda activa durante pruebas).
 
 ### 2. Catálogo y Fotografía de Café de Higos
 - [ ] Definir los gramajes finales de venta con el cliente (ej. 250 g / 500 g).

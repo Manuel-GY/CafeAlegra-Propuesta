@@ -1,0 +1,5 @@
+# Credenciales y configuraciones locales (NO subir a GitHub / GitHub Pages)
+.env
+.env.*
+*.local
+wp_cookies.txt
