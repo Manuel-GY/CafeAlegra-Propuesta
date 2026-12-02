@@ -1939,3 +1939,42 @@ body[data-nav="inicio"] :is(#main,#main [id]){scroll-margin-top:6rem}
   font-weight: 600;
   text-align: right;
 }
+
+/* ===== Ajustes Revisión 03 / Tradición Chilena / Praliné (nov-2026) ===== */
+.origin-card-meta { margin: .9rem 0 0; padding: .8rem 0 0; border-top: 1px solid var(--linea); font-size: .88rem; color: var(--espresso); }
+.origin-card-meta p { margin: 0 0 .4rem; font-size: .88rem; }
+.origin-card-meta strong { font-weight: 600; }
+.brew-icons { display: flex; flex-wrap: wrap; gap: .8rem; margin: .5rem 0 0; padding: 0; list-style: none; }
+.brew-icons li { display: flex; flex-direction: column; align-items: center; gap: .25rem; width: 4.6rem; text-align: center; font-size: .7rem; letter-spacing: .04em; color: var(--suave); }
+.brew-icons img, .brew-icons .brew-ph { width: 3.4rem; height: 3.4rem; object-fit: contain; border-radius: 8px; background: var(--lino); }
+.brew-icons .brew-ph { display: grid; place-items: center; font-size: 1.4rem; }
+
+.sec-explore { padding: 2.2rem 0 2.6rem; border-top: 1px solid var(--linea); background: var(--blanco); }
+.sec-explore h2 { margin: 0 0 1rem; font-size: .8rem; letter-spacing: .24em; text-transform: uppercase; font-family: var(--sans); color: var(--oro-hondo); text-align: center; }
+.explore-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem .4rem; }
+.explore-nav a { font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: .55rem .95rem; border: 1px solid var(--linea); border-radius: 999px; color: var(--espresso); background: transparent; transition: background .25s var(--ease), color .25s var(--ease); }
+.explore-nav a:hover { background: var(--espresso); color: var(--crema); border-color: var(--espresso); }
+
+.trad-names { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: 1.2rem 0 0; }
+.trad-names a { font: 500 clamp(1.5rem, 4vw, 2.3rem)/1.1 var(--serif, "Cormorant Garamond", serif); letter-spacing: .14em; text-transform: uppercase; color: var(--crema); text-decoration: none; border-bottom: 2px solid var(--oro-claro); padding-bottom: .2rem; }
+.trad-names a:hover { color: var(--oro-claro); }
+
+.gluten-warning, .allergen-alert { display: block; margin: 1.2rem 0; padding: .9rem 1.1rem; border-radius: 6px; font-weight: 600; font-size: .95rem; line-height: 1.5; }
+.gluten-warning { background: #fff3cd; border: 2px solid #c98a00; color: #5c3d00; }
+.allergen-alert { background: #ffe3de; border: 2px solid #c8321e; color: #7a1608; letter-spacing: .02em; }
+
+.praline-card-tabs { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-top: 1.4rem; }
+.praline-card-tabs a { text-decoration: none; padding: .6rem 1.2rem; border-radius: 999px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #fff; }
+.praline-card-tabs a.tab-nuez { background: var(--cobrizo); }
+.praline-card-tabs a.tab-avellana { background: var(--avellana-rojo); }
+.praline-card-tabs a.tab-pistacho { background: var(--pistacho); }
+.praline-card { border-top: 4px solid var(--cobrizo); }
+.praline-card.praline-avellana { border-top-color: var(--avellana-rojo); }
+.praline-card.praline-pistacho { border-top-color: var(--pistacho); }
+
+.pd-circle { display: inline-block; padding: .45rem 1rem; margin-bottom: .6rem; border-radius: 999px; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+
+.blog-index { display: grid; gap: .8rem; list-style: none; margin: 1.5rem 0; padding: 0; }
+.blog-index a { display: block; padding: 1rem 1.2rem; border: 1px solid var(--linea); border-radius: 6px; text-decoration: none; background: var(--blanco); }
+.blog-index a:hover { box-shadow: var(--sombra); }
+.blog-index small { display: block; color: var(--suave); }

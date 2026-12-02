@@ -77,15 +77,15 @@ window.COFFEE_STORIES = {
   // Historia de Autor: Colección Praliné · Avellana Chilena & Caramelo
   "praline-avellana": {
     title: "Historia de Autor · Avellana Chilena & Caramelo",
-    kicker: "Historia de Autor · Tostaduría en Rancagua",
+    kicker: "Historia de Autor",
     lead: "El carácter rústico, auténtico y noble del bosque chileno.",
     body: "Desde los bosques de Chile llega el carácter de la avellana chilena: auténtica, rústica y llena de fuerza. En Café Alegra trabajamos avellanas chilenas reales, cuidadosamente tostadas y molidas, para crear un ensamble que invita a concentrarse y avanzar con decisión. Avellana Chilena & Caramelo acompaña esos instantes en que hace falta claridad, firmeza y confianza para elegir el próximo camino.",
     facts: [
       { k: "Concepto", v: "Ensamble de Autor con avellanas chilenas reales" },
-      { k: "Variedad", v: "100% arábica tostado y molido en Rancagua" },
+      { k: "Variedad", v: "100% arábica de especialidad" },
       { k: "Formatos", v: "100 g ($7.000) y 250 g ($14.000)" },
       { k: "Molienda", v: "Media, para prensa francesa y cafeteras automáticas" },
-      { k: "Tueste", v: "Medio-medio artesanal" }
+      { k: "Tueste", v: "Medio" }
     ],
     articleUrl: "praline-avellana.html"
   },
@@ -93,15 +93,15 @@ window.COFFEE_STORIES = {
   // Historia de Autor: Colección Praliné · Nuez & Caramelo
   "praline-nuez": {
     title: "Historia de Autor · «La calidez del encuentro»",
-    kicker: "Historia de Autor · Tostaduría en Rancagua",
+    kicker: "Historia de Autor",
     lead: "Un café elegante y acogedor para compartir, escuchar y disfrutar sin prisa.",
     body: "Nuez & Caramelo nace de esos momentos en que el tiempo parece detenerse: una conversación que se prolonga, la compañía de quienes queremos, un libro abierto o la música de fondo. En Café Alegra trabajamos nueces reales, cuidadosamente preparadas y molidas, para crear junto al café de especialidad y el caramelo un ensamble cálido, elegante y acogedor. Un café para compartir, escuchar y disfrutar sin prisa.",
     facts: [
       { k: "Concepto", v: "Ensamble de Autor con nueces reales" },
-      { k: "Variedad", v: "100% arábica tostado y molido en Rancagua" },
+      { k: "Variedad", v: "100% arábica de especialidad" },
       { k: "Formatos", v: "100 g ($7.000) y 250 g ($14.000)" },
       { k: "Molienda", v: "Media, para prensa francesa y cafeteras automáticas" },
-      { k: "Tueste", v: "Medio-medio artesanal" }
+      { k: "Tueste", v: "Medio" }
     ],
     articleUrl: "praline-nuez.html"
   },
@@ -109,16 +109,16 @@ window.COFFEE_STORIES = {
   // Historia de Autor: Colección Praliné · Pistacho & Caramelo con notas de amaretto
   "praline-pistacho": {
     title: "Historia de Autor · «La alegría de compartir»",
-    kicker: "Historia de Autor · Tostaduría en Rancagua",
+    kicker: "Historia de Autor",
     lead: "Un ensamble brillante, alegre y expresivo con delicadas notas de amaretto.",
     body: "Hay cafés que acompañan el silencio y otros que despiertan conversaciones. Pistacho & Caramelo nace para compartir la alegría de estar juntos. En Café Alegra seleccionamos y trabajamos pistachos reales, que incorporamos artesanalmente al café de especialidad junto al caramelo. Sus delicadas notas de amaretto completan una creación brillante, alegre y expresiva. Un ensamble pensado para las reuniones entre amigos, las celebraciones espontáneas y esos momentos sencillos que se transforman en recuerdos especiales.",
     facts: [
       { k: "Concepto", v: "Ensamble de Autor con pistachos reales" },
-      { k: "Variedad", v: "100% arábica tostado y molido en Rancagua" },
+      { k: "Variedad", v: "100% arábica de especialidad" },
       { k: "Notas aromáticas", v: "Caramelo y notas de amaretto (sin alcohol)" },
       { k: "Formatos", v: "100 g ($7.000) y 250 g ($14.000)" },
       { k: "Molienda", v: "Media, para prensa francesa y cafeteras automáticas" },
-      { k: "Tueste", v: "Medio-medio artesanal" }
+      { k: "Tueste", v: "Medio" }
     ],
     articleUrl: "praline-pistacho.html"
   },
@@ -136,9 +136,8 @@ window.COFFEE_STORIES = {
       { k: "Cafeína", v: "0% (naturalmente libre de cafeína)" },
       { k: "Cualidad", v: "Reconfortante, digestivo y dulce natural" }
     ],
-    articleUrl: "articulo-cafe-de-trigo.html"
+    articleUrl: "articulo-cafe-de-higos.html"
   },
-
   // Historia patrimonial: Café de Trigo (sin cafeína)
   "cafe-de-trigo": {
     title: "Historia Campesina · El Café de Trigo",
@@ -170,6 +169,11 @@ window.CATEGORIES = {
     name: "Colección Praliné",
     page: "cafe-de-especialidad.html#sabores-de-autor",
     blurb: "Nuez, avellana chilena y pistacho"
+  },
+  tradicion: {
+    name: "Cafés de tradición chilena",
+    page: "cafes-de-tradicion-chilena.html",
+    blurb: "Café de Higos y Café de Trigo"
   },
   complementos: {
     name: "Complementos cafeteros",
@@ -205,6 +209,10 @@ const ORIGINS = [
     methods: ["grano", "prensa", "filtrado"],
     notes: ["Bourbon y Catuaí", "1.500 msnm", "Lavado", "85 SCA"],
     roast: { label: "Medio", tone: "medio" },
+    cardLead: "Desde las montañas volcánicas de Guatemala, descubre cafés que reflejan la riqueza de sus microclimas y su tradición cafetera.",
+    grindNote: "Media a gruesa.",
+    prepNote: "Prensa francesa y filtrado (V60).",
+    brew: [{ img: "cafetera-francesa-350.webp", label: "Prensa francesa" }, { label: "Filtrado V60" }],
     sourcePage: 4
   },
   {
@@ -218,6 +226,10 @@ const ORIGINS = [
     methods: ["grano", "italiana", "espresso"],
     notes: ["Castillo y Caturra", "Caramelo y miel", "1.450 msnm", "84 SCA"],
     roast: { label: "Medio suave", tone: "suave" },
+    cardLead: "Desde las montañas de los Yungas bolivianos, descubre la riqueza y los distintivos perfiles sensoriales de sus cafés de altura.",
+    grindNote: "Fina.",
+    prepNote: "Cafetera italiana (moka) y espresso.",
+    brew: [{ img: "cafetera-moka-transparente.png", label: "Moka" }, { label: "Espresso" }],
     sourcePage: 5
   },
   {
@@ -231,6 +243,10 @@ const ORIGINS = [
     methods: ["grano", "prensa", "filtrado"],
     notes: ["Castillo", "Caramelo y miel de caña", "1.600 msnm", "85 SCA"],
     roast: { label: "Medio intenso", tone: "intenso" },
+    cardLead: "Descubre dos expresiones del café colombiano: nuestra selección de origen y microlotes especiales, cada uno con una identidad sensorial propia.",
+    grindNote: "Media a gruesa.",
+    prepNote: "Prensa francesa y filtrado (V60).",
+    brew: [{ img: "cafetera-francesa-350.webp", label: "Prensa francesa" }, { label: "Filtrado V60" }],
     sourcePage: 6
   },
   {
@@ -244,6 +260,7 @@ const ORIGINS = [
     methods: ["grano", "prensa", "filtrado"],
     notes: ["Blend Caturra y Colombia", "1.700–1.800 msnm", "Lavado", "86 SCA"],
     roast: { label: "Medio claro", tone: "suave" },
+    noCard: true,
     sourcePage: 6
   }
 ];
@@ -310,7 +327,7 @@ const ASSEMBLAGES = [
     short: "Notas de nuez tostada y caramelo, con un cuerpo redondo y sedoso.",
     desc: "Nuez & Caramelo nace de esos momentos en que el tiempo parece detenerse. En Café Alegra trabajamos nueces reales, cuidadosamente preparadas y molidas, para crear junto al café de especialidad y el caramelo un ensamble cálido, elegante y acogedor.",
     prep: "Molienda media, ideal para prensa francesa y máquinas automáticas compatibles con café molido.",
-    roast: { label: "Tueste: medio-medio", tone: "medio" },
+    roast: { label: "Tueste: medio", tone: "medio" },
     sensoryNotes: ["Nuez tostada", "Caramelo dulce", "Cuerpo sedoso"],
     inspirationTitle: "La calidez del encuentro",
     inspirationText: "Un café elegante y acogedor, para conversaciones sin prisa, un buen libro, escuchar música o disfrutar de quienes queremos.",
@@ -325,7 +342,7 @@ const ASSEMBLAGES = [
     short: "Notas de avellana chilena tostada y caramelo, con acidez equilibrada, sabor intenso y cuerpo ligero. Un café de carácter rústico, fuerte y decidido.",
     desc: "Desde los bosques de Chile llega el carácter de la avellana chilena: auténtica, rústica y llena de fuerza. En Café Alegra trabajamos avellanas chilenas reales, cuidadosamente tostadas y molidas, para crear un ensamble que invita a concentrarse y avanzar con decisión.",
     prep: "Molienda media, ideal para prensa francesa y máquinas automáticas compatibles con café molido.",
-    roast: { label: "Tueste: medio-medio", tone: "medio" },
+    roast: { label: "Tueste: medio", tone: "medio" },
     sensoryNotes: ["Acidez equilibrada", "Sabor intenso", "Cuerpo ligero"],
     inspirationTitle: "El carácter de decidir",
     inspirationText: "Un café inspirado en la fuerza del bosque chileno y la nobleza de la avellana. Ideal para momentos de concentración, nuevos proyectos y decisiones importantes.",
@@ -338,15 +355,85 @@ const ASSEMBLAGES = [
     subtitle: "con notas de amaretto",
     fullName: "Ensamble Praliné Pistacho & Caramelo",
     img: "catalogo-pistacho.png",
-    short: "Notas de pistacho tostado y caramelo, con delicados matices de amaretto. Un ensamble expresivo y envolvente, de personalidad alegre y luminosa.",
+    short: "Notas a pistachos, caramelo y amaretto.",
     desc: "Hay cafés que acompañan el silencio y otros que despiertan conversaciones. En Café Alegra seleccionamos y trabajamos pistachos reales, que incorporamos artesanalmente al café de especialidad junto al caramelo y delicadas notas de amaretto.",
     prep: "Molienda media, ideal para prensa francesa y máquinas automáticas compatibles con café molido.",
-    roast: { label: "Tueste: medio-medio", tone: "medio" },
+    roast: { label: "Tueste: medio", tone: "medio" },
     sensoryNotes: ["Pistacho tostado", "Caramelo dulce", "Notas de amaretto"],
     inspirationTitle: "La alegría de compartir",
     inspirationText: "Un café brillante y alegre, para reuniones de amigos, celebraciones y momentos que se disfrutan en buena compañía.",
     flavor: "exotico",
     methods: ["prensa", "filtrado"]
+  }
+];
+
+/* ============================================================================
+ * 5b. CAFÉS DE TRADICIÓN CHILENA (Higos y Trigo)
+ * ============================================================================
+ * PRECIOS SIN ESTABLECER: price = 0 y pricePending = true hasta que Café Alegra
+ * defina los valores. Trigo: molido en 100 g y 250 g. Higos: formato por definir.
+ */
+const GLUTEN = "Contiene gluten. No apto para personas con enfermedad celíaca.";
+const TRIGO_PREP = "Por su particular textura, recomendamos prepararlo en prensa francesa o cafetera tipo tetera, evitando métodos con filtros de papel.";
+const TRADITION = [
+  {
+    id: "tradicion-higos",
+    name: "Café de Higos",
+    sub: "Higos",
+    sizes: [0],
+    img: "hero-taza.jpg",
+    short: "Un café de antaño, dulce, frutal y naturalmente libre de cafeína.",
+    desc: "El dulzor natural del higo se transforma en una taza cálida, aromática y de carácter frutal. Una bebida sin cafeína para disfrutar sola, caliente o fría, o acompañada con leche líquida o texturizada.",
+    prep: "Disfrútalo solo, caliente o frío, o acompañado con leche líquida o texturizada.",
+    notes: ["Sin cafeína", "Dulce y frutal", "Vegano"]
+  },
+  {
+    id: "tradicion-trigo",
+    name: "Café de Trigo",
+    sub: "Trigo",
+    sizes: [100, 250],
+    img: "trigo-puro.webp",
+    short: "Desde las raíces de nuestra historia: tradición chilena, libre de cafeína.",
+    desc: "Nacido en la época colonial, el café de trigo ha sido parte de nuestra identidad y hoy vuelve a ser protagonista.",
+    prep: TRIGO_PREP,
+    allergen: GLUTEN,
+    notes: ["Sin cafeína", "Molido", "Vegano"]
+  },
+  {
+    id: "tradicion-trigo-nuez",
+    name: "Café de Trigo Nuez & Caramelo",
+    sub: "Nuez & Caramelo",
+    sizes: [100, 250],
+    img: "trigo-nuez-caramelo.webp",
+    short: "Ensamble de Café de Trigo con nuez real y caramelo. Aroma cálido y envolvente.",
+    desc: "Aroma cálido y envolvente de nuez y caramelo. En taza, una combinación suave y reconfortante, con notas de nuez y caramelo que prolongan la sensación dulce y acogedora. Ensamble de Café de Trigo con nuez real molida, parte de nuestra línea de Pralinés de Café de Trigo.",
+    prep: TRIGO_PREP,
+    allergen: GLUTEN + " Contiene nueces.",
+    notes: ["Sin cafeína", "Molido", "Nueces"]
+  },
+  {
+    id: "tradicion-trigo-avellana",
+    name: "Ensamble de Café de Trigo — Avellana Chilena & Caramelo",
+    sub: "Avellana Chilena & Caramelo",
+    sizes: [100, 250],
+    img: "trigo-avellana-caramelo.webp",
+    short: "Aroma intenso. Cuerpo redondo. Acidez brillante.",
+    desc: "Un ensamble de carácter, donde la avellana chilena se encuentra con el caramelo sobre la base del Café de Trigo. Su aroma es intenso y envolvente. En taza desarrolla una acidez brillante, un cuerpo redondo y una presencia marcada, donde aparece una rusticidad elegante que recuerda el carácter del territorio donde crece la avellana chilena. Parte de nuestra línea de Pralinés de Café de Trigo.",
+    prep: TRIGO_PREP,
+    allergen: GLUTEN + " Contiene avellanas.",
+    notes: ["Sin cafeína", "Molido", "Avellana chilena"]
+  },
+  {
+    id: "tradicion-trigo-trufas",
+    name: "Café de Trigo con notas a Trufas",
+    sub: "Notas a Trufas",
+    sizes: [100, 250],
+    img: "trigo-trufas.webp",
+    short: "Una taza de fantasía, cremosa e intensa, con notas de chocolate, bombón y licor.",
+    desc: "Una creación envolvente y golosa, donde el carácter del Café de Trigo se encuentra con notas profundas de chocolate y la evocación de un bombón con matices licorosos. Aroma chocolateado y envolvente; sabor cremoso, intenso y goloso; notas de chocolate, bombón y licor.",
+    prep: TRIGO_PREP,
+    allergen: GLUTEN,
+    notes: ["Sin cafeína", "Molido", "Notas a trufas"]
   }
 ];
 
@@ -380,6 +467,11 @@ window.PRODUCTS = ORIGINS.flatMap(function (origin) {
       price: origin.price,
       img: origin.img,
       short: origin.short,
+      cardLead: origin.cardLead,
+      grindNote: origin.grindNote,
+      prepNote: origin.prepNote,
+      brew: origin.brew,
+      noCard: origin.noCard,
       notes: origin.notes.concat(presentation),
       desc: origin.desc,
       prep: origin.prep,
@@ -417,7 +509,30 @@ window.PRODUCTS = ORIGINS.flatMap(function (origin) {
       q: { caf: 1, sabor: blend.flavor, met: blend.methods, regalo: 0 }
     };
   });
-})).concat(COMPLEMENTS);
+})).concat(COMPLEMENTS).concat(TRADITION.flatMap(function (t) {
+  return t.sizes.map(function (size) {
+    return {
+      id: t.id + (size ? "-" + size : ""),
+      reference: t.id,
+      referenceName: t.name,
+      cat: "tradicion",
+      collection: "tradicion",
+      name: t.name,
+      sub: t.sub,
+      size: size ? size + " g" : "Formato por definir",
+      grind: "molido",
+      price: 0,
+      pricePending: true,
+      img: t.img,
+      short: t.short,
+      notes: t.notes,
+      desc: t.desc,
+      prep: t.prep,
+      allergen: t.allergen,
+      q: { caf: 0, sabor: "", met: ["prensa"], regalo: 0 }
+    };
+  });
+}));
 
 /* ============================================================================
  * 7. CONFIGURACIÓN DE ENVÍOS, PROMOCIONES Y FUNCIONES DE UTILIDAD

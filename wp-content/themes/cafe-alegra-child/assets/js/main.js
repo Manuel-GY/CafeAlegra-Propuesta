@@ -333,15 +333,22 @@
 
   // Inyección del pie de página del sitio
   var ftr = $("#site-footer");
+  if (ftr && document.body.hasAttribute("data-explore")) {
+    ftr.insertAdjacentHTML("beforebegin",
+      '<section class="sec-explore" aria-labelledby="h-explore"><div class="wrap"><h2 id="h-explore">Seguir explorando</h2><nav class="explore-nav" aria-label="Seguir explorando">' +
+      [["Cafés de Especialidad", "cafe-de-especialidad.html"], ["Línea Praliné", "cafe-de-especialidad.html#sabores-de-autor"], ["Cafés de Tradición Chilena", "cafes-de-tradicion-chilena.html"], ["Café de Higos", "cafe-de-higos.html"], ["Café de Trigo", "cafe-de-trigo.html"], ["Ensambles de Café de Trigo", "cafe-de-trigo.html#ensambles-trigo"], ["Complementos", "complementos.html"], ["Blog", "blog.html"], ["Nuestra tienda", "tienda.html"]]
+        .map(function (l) { return '<a href="' + l[1] + '">' + l[0] + "</a>"; }).join("") +
+      "</nav></div></section>");
+  }
   if (ftr) {
     ftr.outerHTML =
       '<footer class="site-footer"><div class="wrap"><div class="fgrid"><div>' + logo(true) +
       '<p style="margin-top:1.4rem;max-width:34ch">Tostaduría artesanal de Rancagua. Café de especialidad y cafés de tradición chilena.</p>' +
       '<div class="social" role="group" aria-label="Redes sociales"><a href="https://www.instagram.com/cafealegrachile/" target="_blank" rel="noopener" aria-label="Síguenos en Instagram" title="Instagram">' + ic("instagram") + '<span class="sr-only">Instagram</span></a><a href="https://www.facebook.com/cafealegrachile/" target="_blank" rel="noopener" aria-label="Síguenos en Facebook" title="Facebook">' + ic("facebook") + '<span class="sr-only">Facebook</span></a></div></div>' +
       '<div><h4>Nuestra Tienda</h4><ul><li><a href="cafe-de-especialidad.html">Café de especialidad</a></li><li><a href="cafe-de-especialidad.html#sabores-de-autor">Praliné / Sabores de Autor</a></li><li><a href="cafes-de-tradicion-chilena.html">Cafés de Nuestra Tradición</a></li><li><a href="complementos.html">Complementos cafeteros</a></li></ul></div>' +
-      '<div><h4>Café Alegra</h4><ul><li><a href="index.html">Nuestra Casa de Cafés</a></li><li><a href="cafe-para-tu-negocio.html">Café para tu negocio</a></li><li><a href="cobertura.html">Cobertura y envíos</a></li><li><a href="brand-guide.html">Guía de marca</a></li></ul></div>' +
+      '<div><h4>Café Alegra</h4><ul><li><a href="index.html">Nuestra Casa de Cafés</a></li><li><a href="cafe-para-tu-negocio.html">Café para tu negocio</a></li><li><a href="blog.html">Blog</a></li><li><a href="cobertura.html">Cobertura y envíos</a></li><li><a href="brand-guide.html">Guía de marca</a></li></ul></div>' +
       '<div><h4>Ayuda</h4><ul><li><a href="contacto.html">Atención al cliente</a></li><li><a href="seguimiento.html">Seguimiento de pedidos</a></li><li><a href="privacidad.html">Política de privacidad</a></li><li><a href="terminos.html">Términos y condiciones</a></li><li><a href="https://wa.me/56977942117" target="_blank" rel="noopener">WhatsApp +56 9 7794 2117</a></li></ul></div></div>' +
-      '<div class="legal"><span>© ' + new Date().getFullYear() + ' Café Alegra · Rancagua, Chile · cafealegrachile@gmail.com</span><button type="button" data-open-cookie-banner style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;padding:0;margin-right:1rem">Preferencias de cookies</button><span>Café de Especialidad y Tradición Campesina.</span></div></div></footer>';
+      '<div class="legal"><span>© ' + new Date().getFullYear() + ' Café Alegra · Rancagua, Chile · cafealegrachile@gmail.com</span><button type="button" data-open-cookie-banner style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;padding:0;margin-right:1rem">Preferencias de cookies</button><span>Café de Especialidad y Tradición Chilena.</span></div></div></footer>';
   }
 
   /* ==========================================================================
@@ -516,7 +523,7 @@
     var p = find(it.id);
     return '<div class="line"><a href="producto.html?id=' + p.id + '"><img src="' + getProductImgUrl(p) + '" alt="' + p.name + '" loading="lazy"></a><div><a class="nm" href="producto.html?id=' + p.id + '">' + p.name + '</a><div class="meta">' +
       '<p class="line-variant">' + p.size + ' · ' + presentation(p) + '</p><div class="qty" role="group" aria-label="Cantidad de ' + p.name + '"><button type="button" data-q="-1" data-id="' + p.id + '" aria-label="Disminuir cantidad">' + ic("minus") + '</button><output aria-live="polite">' + it.qty + '</output><button type="button" data-q="1" data-id="' + p.id + '" aria-label="Aumentar cantidad">' + ic("plus") + "</button></div>" +
-      "<strong>" + money(p.price * it.qty) + '</strong></div><button class="rm" type="button" data-rm="' + p.id + '">Quitar</button></div></div>';
+      "<strong>" + (p.pricePending ? "Precio por definir" : money(p.price * it.qty)) + '</strong></div><button class="rm" type="button" data-rm="' + p.id + '">Quitar</button></div></div>';
   }
 
   function shipBar(t) {
@@ -748,6 +755,21 @@
    * @param {Array} [variants] - Lista de variantes asociadas a la referencia.
    * @returns {string} Marcado HTML del artículo.
    */
+  /**
+   * Bloque de molienda y preparación recomendada de las tarjetas de origen,
+   * con miniaturas de las cafeteras correspondientes. La molienda la define
+   * Café Alegra: no existe selección de molienda personalizada.
+   */
+  function originMeta(p) {
+    if (!p.grindNote) return "";
+    var base = window.CA_ASSET_BASE || "assets/";
+    var icons = (p.brew || []).map(function (b) {
+      return '<li>' + (b.img ? '<img src="' + base + 'img/' + b.img + '" alt="" loading="lazy">' : '<span class="brew-ph" aria-hidden="true">☕</span>') + '<span>' + b.label + '</span></li>';
+    }).join("");
+    return '<div class="origin-card-meta"><p><strong>Molienda:</strong> ' + p.grindNote + '</p><p><strong>Preparación recomendada:</strong> ' + p.prepNote + '</p>' +
+      (icons ? '<ul class="brew-icons">' + icons + '</ul>' : "") + '</div>';
+  }
+
   function card(p, variants) {
     variants = variants || P.filter(function (x) { return x.reference === p.reference; });
     var prices = variants.map(function (x) { return x.price; });
@@ -776,7 +798,7 @@
     // Tarjeta estilizada para la Colección Praliné de autor
     if (p.collection === "autor") {
       var amarettoSub = p.reference === "praline-pistacho" ? '<span class="praline-card-sub">con notas de amaretto</span>' : '';
-      return '<article class="prod reveal"><a class="ph" href="' + targetUrl + '" tabindex="-1" aria-hidden="true">' +
+      return '<article class="prod reveal praline-card ' + p.reference + '"><a class="ph" href="' + targetUrl + '" tabindex="-1" aria-hidden="true">' +
         '<span class="tag">Frutos secos reales</span>' +
         '<img src="' + getProductImgUrl(p) + '" alt="' + p.name + '" loading="lazy"></a><div class="bd">' +
         '<span class="k">Ensamble de Autor</span><h3><a href="' + targetUrl + '">' + displayName + '</a>' + amarettoSub + '</h3>' +
@@ -799,8 +821,8 @@
         var sizes = vars.map(function(v){ return v.size; }).filter(function(v,i,a){ return a.indexOf(v) === i; });
         var grinds = vars.map(function(v){ return presentation(v); }).filter(Boolean).filter(function(v,i,a){ return a.indexOf(v) === i; });
         return sizes.join(" y ") + (grinds.length ? " · " + grinds.join(" o ") : "");
-      })(variants) + '</p><p class="sm">' + p.short + '</p>' +
-      '<div class="price"><span>' + (from ? "Desde " : "") + money(Math.min.apply(null, prices)) + "</span>" + (off ? '<del><span class="sr-only">Precio original </span>' + money(p.was) + "</del>" : "") + '</div>' + actionBtn + '</div></article>';
+      })(variants) + '</p><p class="sm">' + (p.cardLead || p.short) + '</p>' + originMeta(p) +
+      '<div class="price"><span>' + (p.pricePending ? "Precio por definir" : (from ? "Desde " : "") + money(Math.min.apply(null, prices))) + "</span>" + (off ? '<del><span class="sr-only">Precio original </span>' + money(p.was) + "</del>" : "") + '</div>' + actionBtn + '</div></article>';
   }
   window.caCard = card;
 
@@ -824,7 +846,7 @@
           p.price <= maxPrice;
       });
       if (sortBy === "asc" || sortBy === "desc") list = list.slice().sort(function (a, b) { return a.price - b.price; });
-      var grouped = references(list);
+      var grouped = references(list).filter(function (p) { return !p.noCard; });
       if (sortBy === "desc") grouped.sort(function (a, b) { return b.price - a.price; });
       g.innerHTML = grouped.map(function (p) { return card(p, list.filter(function (x) { return x.reference === p.reference; })); }).join("") || '<p class="empty">No hay productos disponibles en esta selección.</p>';
       if (cnt) cnt.textContent = grouped.length + (grouped.length === 1 ? " referencia" : " referencias");
@@ -906,6 +928,7 @@
       pd.innerHTML = '<div class="cart-empty"><h1 style="font-size:2.4rem">No encontramos ese producto</h1><p>Puede que el enlace haya cambiado. Explora nuestra tienda.</p><a class="btn" href="tienda.html">Ver la tienda</a></div>';
     } else {
       var c = window.CATEGORIES[p.cat], off = p.was > p.price ? Math.round((1 - p.price / p.was) * 100) : 0;
+      function pTxt(x) { return x.pricePending ? "Precio por definir" : money(x.price); }
       document.title = p.name + " · Café Alegra";
       var md = $('meta[name="description"]'); if (md) md.setAttribute("content", p.name + " (" + p.size + "). " + p.short);
       var ogt = $('meta[property="og:title"]'); if (ogt) ogt.setAttribute("content", p.name + " · Café Alegra");
@@ -925,7 +948,7 @@
           '<div class="variant-options">' +
             variants.map(function (x) { return '<label class="variant-option"><input type="radio" name="product-variant" value="' + x.id + '"' + (x.id === p.id ? " checked" : "") + '><span>' + (isOrigin ? presentation(x) : x.size) + '<b aria-hidden="true"> ✓</b></span></label>'; }).join("") +
           '</div>' +
-          '<p id="variant-summary" role="status" aria-live="polite">' + p.size + ' · ' + presentation(p) + ' · ' + money(p.price) + '</p>' +
+          '<p id="variant-summary" role="status" aria-live="polite">' + p.size + ' · ' + presentation(p) + ' · ' + pTxt(p) + '</p>' +
         '</fieldset>';
 
       pd.innerHTML =
@@ -936,7 +959,7 @@
             '<h1>' + p.referenceName + '</h1>' +
             '<p class="lead">' + p.short + '</p>' +
             '<div class="price">' +
-              '<span>' + money(p.price) + '</span>' +
+              '<span>' + pTxt(p) + '</span>' +
               (off ? '<del>' + money(p.was) + '</del><small class="discount-badge">-' + off + '%</small>' : '') +
             '</div>' +
             variantHTML +
@@ -948,6 +971,7 @@
               (p.grind ? '<div><dt>Presentación</dt><dd id="pd-fact-grind">' + presentation(p) + '</dd></div>' : '') +
             '</dl>' +
             seals +
+            (p.allergen ? '<div class="gluten-warning">' + p.allergen + '</div>' : '') +
             '<details class="acc" open><summary>Perfil y descripción</summary><div class="c"><p>' + p.desc + '</p></div></details>' +
             '<details class="acc"><summary>Cómo prepararlo</summary><div class="c"><p>' + p.prep + '</p></div></details>' +
             '<details class="acc"><summary>Envíos</summary><div class="c"><p>' + window.SHIPPING_NOTE + '</p></div></details>' +
@@ -1014,8 +1038,8 @@
         var factGrind = $("#pd-fact-grind", pd); if (factGrind) factGrind.textContent = presentation(p);
         var rc = $("#pd-roast-container", pd); if (rc) rc.innerHTML = roastProfile(p);
         $(".pd-img img", pd).alt = p.name;
-        $(".price span", pd).textContent = money(p.price);
-        $("#variant-summary").textContent = p.size + " · " + presentation(p) + " · " + money(p.price);
+        $(".price span", pd).textContent = pTxt(p);
+        $("#variant-summary").textContent = p.size + " · " + presentation(p) + " · " + pTxt(p);
         renderBuyArea(p);
       });
 
@@ -1123,6 +1147,7 @@
       var currentRegion = CHILE_REGIONS.find(function (r) { return r.id === selectedRegionId; }) || CHILE_REGIONS[0];
       var shipCost = currentRegion.cost;
       var grandTotal = Math.max(0, t.net + shipCost);
+      var hasPending = Cart.items().some(function (i) { return find(i.id).pricePending; });
 
       var regionOptionsHTML = CHILE_REGIONS.map(function (reg) {
         return '<option value="' + reg.id + '"' + (reg.id === currentRegion.id ? ' selected' : '') + '>' + reg.name + ' (' + money(reg.cost) + ')</option>';
@@ -1200,7 +1225,8 @@
               '<div class="r"><dt>Envío (Blue Express)</dt><dd style="margin:0">' + money(shipCost) + '</dd></div>' +
               '<div class="r t"><dt>Total</dt><dd style="margin:0">' + money(grandTotal) + '</dd></div>' +
             '</dl>' +
-            '<button class="btn block gold" type="button" data-checkout>Pagar con Webpay Plus (Prueba)</button>' +
+            '<button class="btn block gold" type="button" data-checkout' + (hasPending ? ' disabled aria-disabled="true"' : '') + '>Pagar con Webpay Plus (Prueba)</button>' +
+            (hasPending ? '<p class="msg" role="status">Tu carrito incluye productos con precio por definir. El pago se habilitará cuando Café Alegra establezca los valores.</p>' : '') +
             '<div style="margin-top:1.1rem;padding-top:1rem;border-top:1px dashed var(--linea);font-size:.82rem;color:var(--suave);line-height:1.45">' +
               '<span class="test-badge amber" style="margin-bottom:.4rem;display:inline-block">Modo de prueba activo</span><br>' +
               'Flujo demostrativo. Podrás revisar el voucher generado y hacer seguimiento del pedido en línea.' +

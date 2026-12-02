@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ensamble Praliné Nuez & Caramelo | Colección Praliné | Café Alegra</title>
-<meta name="description" content="Notas de nuez tostada y caramelo, con un cuerpo redondo y sedoso. Café de especialidad 100% arábica combinado artesanalmente con nueces reales en Rancagua.">
+<meta name="description" content="Notas de nuez tostada y caramelo, con un cuerpo redondo y sedoso. Café de especialidad 100% arábica mezclado artesanalmente con nueces reales y caramelo.">
 <meta property="og:title" content="Ensamble Praliné Nuez & Caramelo | Café Alegra">
 <meta property="og:description" content="La calidez del encuentro. Café de especialidad 100% arábica combinado con nueces reales y caramelo. Envíos Blue Express a todo Chile.">
 <meta property="og:type" content="product">
@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap">
-<link rel="stylesheet" href="assets/css/styles.css?v=18">
+<link rel="stylesheet" href="assets/css/styles.css?v=21">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Café Alegra">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,7 +41,7 @@
       </p>
       <span class="eyebrow">ENSAMBLES DE AUTOR · COLECCIÓN PRALINÉ</span>
       <h1>Ensamble Praliné <em>Nuez & Caramelo</em></h1>
-      <p>Café de especialidad 100% arábica combinado artesanalmente con nueces reales tostadas y molidas en Rancagua.</p>
+      <p>Café de especialidad 100 % arábica mezclado artesanalmente con nueces reales y caramelo.</p>
     </div>
   </section>
 
@@ -51,8 +51,8 @@
       <div class="pd">
         <!-- Fotografía -->
         <div class="pd-img reveal in">
-          <span class="badge-tag cobrizo" style="display:inline-block;margin-bottom:.5rem">Frutos secos reales · 100% Arábica</span>
-          <img src="assets/img/catalogo-nuez.png" alt="Ensamble Praliné Nuez & Caramelo" loading="lazy">
+          <span class="badge-tag cobrizo pd-circle">Nueces · Caramelo</span>
+          <img id="pd-main-img" src="assets/img/catalogo-nuez.png" data-img-100="assets/img/catalogo-nuez.png" data-img-250="assets/img/catalogo-nuez.png" alt="Ensamble Praliné Nuez & Caramelo" loading="lazy">
         </div>
 
         <!-- Información Técnica y Comercial -->
@@ -66,7 +66,7 @@
           <div class="sensory-pills-row" aria-label="Notas sensoriales principales">
             <span class="sensory-pill">
               <svg class="i" aria-hidden="true"><use href="#i-bean"/></svg>
-              Nuez tostada
+              Nueces
             </span>
             <span class="sensory-pill">
               <svg class="i" aria-hidden="true"><use href="#i-star"/></svg>
@@ -117,10 +117,12 @@
             <strong>Preparación recomendada:</strong> Molienda media, ideal para prensa francesa y máquinas automáticas compatibles con café molido.
           </div>
 
-          <!-- Barra de Perfil de Tueste: Tueste Medio-medio -->
+          <div class="allergen-alert" role="alert">ALÉRGENOS · Contiene nueces. No apto para personas alérgicas a frutos secos.</div>
+
+          <!-- Barra de Perfil de Tueste: Tueste Medio -->
           <section class="roast-profile" aria-label="Nivel de tueste">
             <span class="roast-kicker">Perfil de tueste</span>
-            <h2>Tueste: medio-medio</h2>
+            <h2>Tueste: medio</h2>
             <div class="roast-bar" aria-hidden="true">
               <span class="roast-stop roast-suave"></span>
               <span class="roast-stop roast-medio is-selected"><i class="roast-marker">☕</i></span>
@@ -140,7 +142,7 @@
               <tr><th>Variedad</th><td>Café 100% arábica de especialidad</td></tr>
               <tr><th>Fruto seco</th><td>Nueces reales tostadas y molidas</td></tr>
               <tr><th>Molienda</th><td>Media</td></tr>
-              <tr><th>Tueste</th><td>Medio-medio en Rancagua</td></tr>
+              <tr><th>Tueste</th><td>Medio</td></tr>
               <tr><th>Formatos</th><td>100 g ($7.000) · 250 g ($14.000)</td></tr>
               <tr><th>Alérgenos</th><td>Contiene nueces (frutos secos de cáscara)</td></tr>
             </tbody>
@@ -158,7 +160,7 @@
       <!-- Historia de Autor Breve (inferior) -->
       <div class="saber-mas-wrap" style="margin-top:2.8rem">
         <div class="box-saber-mas" style="display:block">
-          <span class="badge-tag cobrizo">Historia de Autor · Tostaduría en Rancagua</span>
+          <span class="badge-tag cobrizo">Historia de Autor</span>
           <h2 style="font-size:clamp(1.6rem,3.5vw,2.1rem);margin:.4rem 0 .8rem">«La calidez del encuentro»</h2>
           <p style="font-size:1.05rem;line-height:1.75;color:var(--espresso);margin:0">
             Nuez & Caramelo nace de esos momentos en que el tiempo parece detenerse: una conversación que se prolonga, la compañía de quienes queremos, un libro abierto o la música de fondo. En Café Alegra trabajamos nueces reales, cuidadosamente preparadas y molidas, para crear junto al café de especialidad y el caramelo un ensamble cálido, elegante y acogedor. Un café para compartir, escuchar y disfrutar sin prisa.
@@ -200,8 +202,8 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="assets/js/products.js?v=18"></script>
-<script src="assets/js/main.js?v=18"></script>
+<script src="assets/js/products.js?v=21"></script>
+<script src="assets/js/main.js?v=21"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   var currentFormat = 250;
@@ -212,6 +214,8 @@ document.addEventListener("DOMContentLoaded", function () {
   var opt250 = document.getElementById("opt-250");
 
   function updatePrice() {
+    var mainImg = document.getElementById("pd-main-img");
+    if (mainImg && mainImg.getAttribute("data-img-" + currentFormat)) mainImg.src = mainImg.getAttribute("data-img-" + currentFormat);
     if (currentFormat === 100) {
       priceDisplay.innerHTML = "$7.000 <small style=\"font-size:0.85rem;font-weight:400;color:var(--suave)\">IVA incluido (100 g · Molido)</small>";
     } else {
